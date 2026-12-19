@@ -56,6 +56,12 @@ func TestAllowN(t *testing.T) {
 			burst: 1,
 			steps: []step{{0, 1, true}, {250 * time.Millisecond, 1, false}, {250 * time.Millisecond, 1, true}},
 		},
+		{
+			name:  "half burst after idle",
+			rate:  4,
+			burst: 8,
+			steps: []step{{0, 8, true}, {0, 1, false}, {125 * time.Millisecond, 1, false}, {125 * time.Millisecond, 1, true}},
+		},
 	}
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {
